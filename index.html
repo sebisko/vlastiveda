@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Divadlo českých dějin</title>
+<meta name="claude:search" content="Učicí stránka vlastivědy pro 5. třídu: Habsburkové, baroko, Komenský, Marie Terezie, Josef II. a život na vesnici i ve městě. Animované scény v barokním divadle, plán učení po dnech, kvíz, kartičky, hry a test nanečisto. Study quiz and flashcards for Czech history.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1219);--ink:light-dark(#2c1220,#f7e9ec);--wine:light-dark(#8a1232,#5c0c24);--gold:light-dark(#f4bf3a,#e2ad2c);--sky:light-dark(#bfe3ea,#173f4b);--card:light-dark(#fff,#2b1a24);--ok:light-dark(#1f6b45,#8fdcae);--bad:light-dark(#b3201f,#ff9c94);--line:light-dark(#2c122033,#f7e9ec38);--plan:light-dark(#ffe9ad,#42300d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+section>*,header>*{max-width:1180px;margin-inline:auto}
+h1,h2,h3,.y{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}h3{font-size:22px}
+p{margin:.5em 0;max-width:66ch}section>p{margin-inline:auto;max-width:1180px}
+button{font:700 16px/1.25 "Nunito Sans",system-ui,sans-serif;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:9px 16px;cursor:pointer}
+button:hover:not(:disabled){border-color:currentColor}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid #2b86d9;outline-offset:2px}
+.go{background:var(--gold);color:#2c1220;border-color:var(--gold)}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:14px}
+.box{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,32px)}
+nav{position:sticky;top:0;z-index:5;background:var(--gold);overflow-x:auto;display:flex;padding:0 max(5vw,16px)}
+nav a{flex:none;color:#2c1220;font-weight:800;text-decoration:none;padding:13px 14px}nav a:hover{text-decoration:underline}
+/* divadlo */
+header{background:var(--wine);color:#fff;padding-top:26px}
+.play{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:center;margin-top:18px}
+.stage{position:relative;aspect-ratio:16/9;border:clamp(7px,1.2vw,14px) solid var(--gold);border-radius:18px 18px 6px 6px;overflow:hidden;background:#2c1220;box-shadow:0 14px 0 #0004}
+.stage svg{display:block;width:100%;height:100%}
+.cur{position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#a3163b 0 18px,#c42650 26px,#7d0f2c 40px);transform:translateX(-90%);transition:transform .5s ease-in-out}
+.cur+.cur{inset:0 0 0 50%;transform:translateX(90%)}.shut .cur{transform:none}
+.val{position:absolute;inset:0 0 auto;height:9%;background:radial-gradient(circle at 50% 0,#c42650 68%,#f4bf3a 70% 78%,#0000 80%) 0 0/10% 100%}
+.say .y{font-size:clamp(40px,6vw,72px);color:var(--gold);line-height:1}.say h2{font-size:26px;margin-top:4px}
+.years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:26px}
+.years button{background:#0003;border-color:#fff5;color:#fff;padding:8px 2px}.years [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2c1220}
+header .row button:not(.go){background:none;border-color:#fff8;color:#fff}
+#plan{background:var(--plan)}#kviz{background:var(--sky)}#hry{background:var(--plan)}#vysvetli{background:var(--sky)}#karty{background:var(--wine);color:#fff}
+/* plán */
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;list-style:none;padding:0}
+.days li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.days small{display:block;opacity:.8;font-size:14px}.days .now{font-weight:800}.days button{padding:8px 14px}
+.tick{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+input[type=date]{font:700 16px "Nunito Sans",sans-serif;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.bars{display:grid;gap:12px;margin-top:18px}.bars div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 64px;gap:12px;align-items:center}
+.bars i{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.bars b{display:block;height:100%;background:var(--wine)}:root[data-theme=dark] .bars b{background:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bars b{background:var(--gold)}}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+/* učivo */
+details{border-top:2px solid var(--ink)}summary{cursor:pointer;padding:16px 0;font:400 22px/1.2 "Yeseva One",Georgia,serif}summary small{font:400 15px "Nunito Sans",sans-serif;opacity:.8}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;padding-bottom:26px}.notes h3{font-size:19px}.notes p{margin:.3em 0}
+/* kvíz */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.opts button{text-align:left;min-height:60px}
+.opts .good{border-color:var(--ok);background:var(--ok);color:var(--bg);opacity:1}.opts .no{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{min-height:3.2em}.fb b{font-size:19px}.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.big{font:400 clamp(44px,8vw,76px)/1 "Yeseva One",Georgia,serif}.miss{padding:0;list-style:none}.miss li{padding:10px 0;border-top:1px solid var(--line)}
+/* kartičky */
+#flip{display:block;width:100%;max-width:640px;margin:18px auto;min-height:230px;border:0;border-radius:20px;background:#fff;color:#2c1220;padding:24px;font-size:20px}
+#flip .y{display:block;font-size:clamp(28px,5vw,42px)}#flip small{display:block;margin-top:14px;font-size:15px;font-weight:400}#flip.on{background:#f4bf3a}
+#karty .row{justify-content:center}#karty .row button:not(.go):not([aria-pressed=true]){background:none;border-color:#fff8;color:#fff}#karty [aria-pressed=true]{background:#fff;color:#8a1232}
+/* hry */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.wide{grid-column:1/-1}
+.box svg{width:100%;height:auto;display:block;border-radius:12px;margin-top:12px}
+.part{cursor:pointer}.part.on>*{stroke:#d3173f;stroke-width:4}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}.who button{min-height:64px}.item{font:400 26px/1.2 "Yeseva One",Georgia,serif;min-height:2.6em;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chain{padding-left:1.4em;margin:12px 0}.chain li{padding:3px 0}
+footer{padding:26px max(5vw,16px) 40px;font-size:15px}footer p{max-width:1180px;margin-inline:auto}
+@media(max-width:760px){.play,.two,.days,.notes,.opts{grid-template-columns:minmax(0,1fr)}.years{grid-template-columns:repeat(5,minmax(0,1fr))}.years button{font-size:14px}.stage{margin-inline:-6px}.bars div{grid-template-columns:minmax(0,1fr) 60px}.bars i{grid-column:1/-1;grid-row:2}}
+/* animace scén */
+@media(prefers-reduced-motion:no-preference){
+.fall1,.fall2{animation:fall 1.5s .5s cubic-bezier(.5,0,.9,.6) both}.fall2{animation-delay:1.9s;animation-name:fall2}
+@keyframes fall{from{transform:translate(-260px,-230px) rotate(-300deg);opacity:0}12%{opacity:1}}@keyframes fall2{from{transform:translate(-390px,-240px) rotate(-260deg);opacity:0}12%{opacity:1}}
+.fall1,.fall2,.paper,.dove,.crown{transform-box:fill-box;transform-origin:center}
+.paper{animation:pap 4s 1s ease-in-out both}@keyframes pap{from{transform:translate(-140px,-150px) rotate(-60deg);opacity:0}20%{opacity:1}50%{transform:translate(40px,-80px) rotate(40deg)}}
+.armyL{animation:al 2s ease-out both}.armyR{animation:ar 2s ease-out both}@keyframes al{from{transform:translateX(-300px)}}@keyframes ar{from{transform:translateX(300px)}}
+.flag{animation:fl 1.6s ease-in-out infinite alternate}@keyframes fl{to{transform:skewY(5deg)}}.flag,.tail,.wave{transform-box:fill-box;transform-origin:left}
+.puff{transform-box:fill-box;transform-origin:center;animation:pf 2.4s infinite both}@keyframes pf{from{transform:scale(.1);opacity:0}30%{opacity:.85}to{transform:scale(1.7);opacity:0}}
+.flame{animation:out .8s both}@keyframes out{from{opacity:1}to{opacity:.12}}
+.sun{animation:up 2.5s ease-out both}@keyframes up{from{transform:translateY(130px)}}
+.dove{animation:dv 3.5s ease-out both}@keyframes dv{from{transform:translate(-600px,90px)}60%{transform:translate(-160px,-50px)}}
+.smoke{animation:sm 4s ease-in-out infinite alternate}@keyframes sm{to{transform:translateX(18px);opacity:.2}}
+.tail{transform-origin:left bottom;animation:tl .4s infinite alternate}@keyframes tl{to{transform:rotate(16deg)}}
+.wave{transform-origin:left bottom;animation:tl 1.2s infinite alternate}
+.crown{animation:cr 2s .5s cubic-bezier(.3,1.4,.6,1) both}@keyframes cr{from{transform:translateY(-190px)}}
+.scroll2{animation:sc 1.2s 1.4s both}@keyframes sc{from{opacity:0;transform:translateY(-30px)}}
+.chalk{stroke-dasharray:340;animation:ck 1.2s linear both}@keyframes ck{from{stroke-dashoffset:340}}
+.bob{animation:bb 1.4s infinite alternate ease-in-out}@keyframes bb{to{transform:translateY(-6px)}}
+.jump{animation:jp .7s 1.4s 4 alternate ease-out}@keyframes jp{to{transform:translateY(-24px)}}
+.chL{animation:cl 1s .8s both}.chR{animation:cR 1s .8s both}@keyframes cl{from{transform:translate(50px,-6px)}}@keyframes cR{from{transform:translate(-50px,-6px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{transition:none}}
+.flame{opacity:.12}.puff{opacity:.7}
+</style></head><body>
+<header>
+ <h1>Divadlo českých dějin</h1>
+ <div class="play"><div class="stage" id="stage"><div id="scene"></div><div class="cur"></div><div class="cur"></div><div class="val"></div></div>
+ <div class="say" aria-live="polite"><div class="y" id="sy"></div><h2 id="st"></h2><p id="sc"></p><div class="row"><button class="go" id="next">Další scéna</button><button id="again">Přehrát znovu</button></div></div></div>
+ <div class="years" id="years"></div>
+</header>
+<nav aria-label="Části stránky"><a href="#plan">Plán</a><a href="#ucivo">Učivo</a><a href="#kviz">Kvíz a test</a><a href="#karty">Kartičky</a><a href="#hry">Hry</a><a href="#vysvetli">Vysvětli</a></nav>
+
+<section id="plan"><h2 id="cnt">Plán do testu</h2><div class="row"><label for="date">Den testu</label><input type="date" id="date"><span id="sync"></span></div>
+ <p>Hotový krok si odškrtni. Co nestihneš, se další den samo rozloží na zbývající dny do testu.</p>
+ <ol class="days" id="days"></ol><h3 style="margin-top:30px">Co už sedí</h3><p>Otázka se započítá, když na ni dvakrát po sobě odpovíš správně.</p><div class="bars" id="bars"></div></section>
+
+<section id="ucivo"><h2>Učivo ve zkratce</h2><p>To nejdůležitější ze stran 6–20. Čísla stran ti řeknou, kde to najdeš v učebnici.</p><div id="notes"></div></section>
+
+<section id="kviz"><h2>Kvíz a test nanečisto</h2><div class="row" id="qt"></div><div class="row"><button class="go" id="start">Nové kolo, 10 otázek</button><button id="test">Test nanečisto, 20 otázek</button></div><div class="box" id="quiz" aria-live="polite"></div></section>
+
+<section id="karty"><h2>Kartičky</h2><p>Řekni odpověď nahlas a pak kartičku otoč.</p><div class="row" id="kt" style="justify-content:flex-start"></div><button id="flip"></button><div class="row"><button id="kno">Ještě ne</button><button class="go" id="kyes">Tohle umím</button></div><p id="kinfo" style="text-align:center" aria-live="polite"></p></section>
+
+<section id="hry"><h2>Hry a pokusy</h2><div class="two">
+ <div class="box wide" id="chalupa"><h3>Prohlédni si chalupu</h3><p id="ctext" aria-live="polite">Klepni na část chalupy a zjistíš, co to je.</p><div id="csvg"></div><div class="chips" id="cbtn"></div></div>
+ <div class="box"><h3>Kdo to zavedl?</h3><div class="item" id="ritem"></div><div class="who"><button data-w="0">Marie Terezie</button><button data-w="1">Josef II.</button></div><p class="fb" id="rfb" aria-live="polite"></p></div>
+ <div class="box"><h3>Úhorový systém</h3><p id="ftext" aria-live="polite"></p><div id="fsvg"></div><div class="row"><button class="go" id="year">Další rok</button></div></div>
+ <div class="box wide"><h3>Seřaď to</h3><div class="row" id="omode"></div><p class="fb" id="ofb" aria-live="polite"></p><div class="chips" id="ochips"></div><ol class="chain" id="ochain"></ol></div>
+</div></section>
+
+<section id="vysvetli"><h2>Vysvětli vlastními slovy</h2><p>Nejdřív odpověz nahlas, potom si odpověď otevři a porovnej.</p><div id="open"></div>
+<h3 style="margin:34px 0 10px">Zajímavosti navíc, v učebnici je nenajdeš</h3><div id="extra"></div></section>
+<footer><p>Otázky a výpisky vycházejí z učebnice vlastivědy, strany 6–20. Obrázky scén jsou kreslené a zjednodušené.</p></footer>
+<script>
+// Témata, výpisky, otázky a kartičky. Nové otázky přidávej jen na konec svého tématu (pořadí slouží jako id pokroku).
+const T = [
+ {id:'h', n:'Vláda Habsburků', s:'6–9', p:[
+  ['Proč se stavy vzbouřily', 'Král <b>Ferdinand II. Štýrský</b> prosazoval katolickou víru a české šlechtě se to nelíbilo. České <b>stavy</b> (šlechta, města a duchovenstvo) chtěly rovnoprávné postavení českých zemí, možnost volit krále a svobodu náboženství.'],
+  ['Defenestrace a Bílá hora', '<b>1618</b>: pražská defenestrace, začíná stavovské povstání. Stavy si zvolily krále <b>Fridricha Falckého</b>. <b>8. listopadu 1620</b> prohrály na Bílé hoře. Bitva trvala jen 2 hodiny. Fridrich uprchl a pro krátkou vládu se mu říká „zimní král“.'],
+  ['Tresty po bitvě', '<b>21. června 1621</b> bylo popraveno <b>27 povstalců</b>. Rodiny přišly o majetek. Habsburkové získali český trůn dědičně, povolené bylo jen <b>katolické náboženství</b> a němčina se stala rovnoprávnou s češtinou. Spousta lidí odešla ze země.'],
+  ['Třicetiletá válka', 'Trvala <b>1618–1648</b> a neměla vítěze. Vojska plenila české země, zanikly vesnice, ubylo lidí, upadal obchod a řemesla. Lidé trpěli hladem, nemocemi a bídou.'],
+  ['Kdo jak žil', 'Nejvýš stál <b>panovník a šlechta</b>, svobodní byli měšťané v královských městech. Největší skupinou byli poddaní, <b>nevolníci</b>. Museli robotovat a bez souhlasu vrchnosti se nesměli ženit ani stěhovat. Ve městech se řemeslníci sdružovali do <b>cechů</b>.'],
+  ['Chodské povstání', '<b>1692–1695</b>. Chodové hlídali zemské hranice, a proto nemuseli robotovat. Císař Leopold I. jim výhody sebral. Vzbouřili se proti Lamingerovi (<b>Lomikarovi</b>), vojsko je porazilo a jejich vůdce <b>Jan Sladký Kozina</b> byl popraven.']]},
+ {id:'b', n:'Život v baroku', s:'10–11', p:[
+  ['Odkud baroko přišlo', 'Umělecký sloh z <b>Itálie</b>, vystřídal renezanci (17. století a polovina 18. století). K nám ho přinesli <b>jezuité</b>. Zakládali školy a stavěli kostely, ale také pálili nekatolické a české knihy.'],
+  ['Jak poznat barokní stavbu', 'Velikost, bohatá výzdoba, zlacení, <b>kopule</b> (zelená od měděnky), fresky, štuky a sochy svatých v pohybu. Člověk si měl připadat malý a obracet se k Bohu.'],
+  ['Co se stavělo', 'Kostely, kláštery, zámky s parky, kašny, kapličky a <b>morové sloupy</b> jako poděkování za přežití moru. Památky UNESCO: <b>kostel na Zelené hoře</b> u Žďáru nad Sázavou a <b>sloup Nejsvětější Trojice</b> v Olomouci.'],
+  ['Umění a hudba', 'Sochař <b>Ferdinand Maxmilián Brokoff</b> (sochy na Karlově mostě). Skladatelé <b>Antonio Vivaldi</b> a <b>Johann Sebastian Bach</b>. V kostelech zněly varhany, na zámcích se hrály opery.'],
+  ['Móda', 'Oblečení ukazovalo bohatství: <b>brokát</b>, krajky, paruky. Ženy nosily korzet a sukni s vlečkou, muži třírohý klobouk, kabátec, kalhoty ke kolenům, punčochy a boty s přezkou.']]},
+ {id:'v', n:'Vzdělávání a Komenský', s:'12–14', p:[
+  ['Školy po třicetileté válce', 'Vzdělanost upadla, školní docházka <b>nebyla povinná</b> a většina lidí byla negramotná. Nižší školy byly pro děti <b>6–12 let</b>. Chodily hlavně v zimě, jindy pomáhaly v hospodářství.'],
+  ['Gymnázia a univerzita', 'Jen pro <b>chlapce</b>, učilo se <b>latinsky</b>. Nejslavnější byla <b>Karlova univerzita v Praze</b>. Dívky se dostaly k vyššímu vzdělání jen ze šlechtických nebo bohatých měšťanských rodin.'],
+  ['Boj o češtinu', 'Úřadovalo se <b>německy</b>, česky se mluvilo hlavně na venkově. <b>Bohuslav Balbín</b> češtinu hájil. <b>Antonín Koniáš</b> sbíral „závadné“ knihy a nechával je pálit. Vlastenci vydávali knížky lidového čtení.'],
+  ['Jan Amos Komenský', '<b>Učitel národů</b>, narozen <b>28. 3. 1592</b> (dnes Den učitelů), zemřel 1670 v Amsterdamu, pochován je v Naardenu. Chtěl „<b>školu hrou</b>“, výuku v mateřštině, pro všechny děti a bez fyzických trestů. Napsal obrázkovou učebnici <b>Orbis pictus</b> (Svět v obrazech). Jako nekatolík musel odejít ze země.'],
+  ['Jak vypadala třída', 'Psalo se na <b>břidlicové tabulky</b>, starší žáci husím brkem. Inkoust se vyráběl z <b>duběnek</b>. Chvála patřila do zlaté knihy, prohřešky do knihy hanby. Učitel na venkově byl velmi chudý.']]},
+ {id:'o', n:'Doba osvícenská', s:'15–16, 20', p:[
+  ['Co je osvícenství', 'Myšlenkový směr, který věří v <b>rozum, vzdělání a vědu</b> a bojuje proti pověrám. Všichni lidé mají být svobodní a mít stejná práva. K nám přišel z <b>Francie</b> ve 2. polovině 18. století.'],
+  ['Marie Terezie', 'Jediná žena na českém trůně, vládla od roku <b>1740</b> díky <b>pragmatické sankci</b>, kterou vydal její otec Karel VI. Měla 16 dětí.'],
+  ['Reformy Marie Terezie', 'Robota snížena na <b>3 dny v týdnu</b>. <b>1774 povinná školní docházka</b> od 6 do 12 let. Zákaz tělesných trestů a mučení. Daně platí i vrchnost. Stálé vojsko a pevnosti. Číslování domů a evidence obyvatel. První papírové bankovky.'],
+  ['Josef II.', 'Nejstarší syn Marie Terezie, „<b>selský císař</b>“. Neměl rád okázalost, zakázal klekat před panovníkem. V mládí cestoval pod cizím jménem.'],
+  ['Reformy Josefa II.', '<b>1781 zrušil nevolnictví</b> (robota ale zůstala). <b>1781 toleranční patent</b>: svoboda náboženství. Zrušil trest smrti a kláštery, místo nich vznikaly nemocnice, porodnice, nalezince a blázince.']]},
+ {id:'z', n:'Život na vesnici a ve městě', s:'17–19', p:[
+  ['Vesničané od nejbohatších', '<b>Sedláci</b> (statek a větší pole), <b>rolníci</b> (chalupa a políčko), <b>bezzemci</b> (půdu si pronajímali), <b>nemajetní</b> (čeledíni, děvečky, žebráci).'],
+  ['Jídlo a oblečení', 'Jedla se hlavně polévka, luštěniny a kaše, později brambory. Maso skoro nikdy. Jedlo se z jedné mísy a chléb byl „boží dar“. Nosil se prostý kroj, na svátek zdobnější, šilo se doma.'],
+  ['Práce a svátky', 'Pracovalo se <b>šest dní v týdnu</b>, neděle byla sváteční. Největším svátkem bylo <b>posvícení</b>. V zimě se ženy scházely na draní peří.'],
+  ['Selské povstání 1775', 'Sedláci chtěli zaútočit na zámek v <b>Chlumci nad Cidlinou</b>, vojsko je porazilo. Odtud rčení „Dopadli jak sedláci u Chlumce“. I díky povstání bylo roku 1781 zrušeno nevolnictví.'],
+  ['Život ve městě', 'Koncem 18. století se lidé stěhovali za prací do <b>manufaktur</b>. Vznikalo <b>dělnictvo</b>: dlouhá práce, nízká mzda, bydlení na okraji. Bohatší měšťané bydleli ve středu. Zlepšovala se hygiena, vznikaly kavárny a pořádaly se plesy.'],
+  ['Hračky', 'Všechny děti: míč, obruč, káča, kuličky. Chudší: dřevěné hračky, ořechové skořápky, kukuřičné šustí. Bohatší: maňáskové divadlo, cínoví vojáčci, pokojíčky pro panenky.']]}
+];
+
+// [strana, otázka, správně, [špatně…], vysvětlení]
+const Q = {
+h:[
+ [6,'Co znamená slovo defenestrace?','Vyhození z okna',['Poprava na náměstí','Volba krále','Útěk ze země'],'Fenster je německy okno.'],
+ [6,'Ve kterém roce se stala pražská defenestrace?','1618',['1620','1648','1781'],'Defenestrací v roce 1618 začalo stavovské povstání.'],
+ [6,'Kdy se odehrála bitva na Bílé hoře?','8. listopadu 1620',['21. června 1621','28. března 1592','8. listopadu 1648'],'21. června 1621 přišly až popravy povstalců.'],
+ [6,'Kdo tvořil české stavy?','Šlechta, města a duchovenstvo',['Sedláci, rolníci a bezzemci','Král a jeho vojáci','Jen bohatí měšťané'],'Poddaní mezi stavy nepatřili.'],
+ [6,'Komu se říkalo „zimní král“?','Fridrichu Falckému',['Ferdinandu II. Štýrskému','Matyášovi','Josefu II.'],'Vládl jen krátce, po prohrané bitvě odjel ze země.'],
+ [6,'Co NEpožadovaly české stavy?','Zrušení školní docházky',['Možnost volit krále','Svobodu náboženství','Rovnoprávné postavení českých zemí'],'Povinná docházka tehdy ještě ani neexistovala.'],
+ [6,'Jak dlouho trvala bitva na Bílé hoře?','Asi 2 hodiny',['Celý týden','30 let','Tři dny'],'30 let trvala válka, bitva jen 2 hodiny.'],
+ [6,'Proč byla česká šlechta nespokojená s Ferdinandem II.?','Prosazoval katolickou víru',['Zrušil robotu','Neuměl latinsky','Zavedl papírové peníze'],'Mnoho českých šlechticů katolíky nebylo a chtělo svobodu vyznání.'],
+ [7,'Kolik povstalců bylo popraveno 21. června 1621?','27',['12','30','100'],'Poprava byla na Staroměstském náměstí v Praze.'],
+ [7,'Kdo byl Jan Jesenský (Jessenius)?','Lékař, který v Praze provedl první veřejnou pitvu',['Kat, který vykonal popravu','Vůdce Chodů','Barokní sochař'],'Byl mezi popravenými. Katem byl Jan Mydlář.'],
+ [7,'Které náboženství bylo po Bílé hoře jediné povolené?','Katolické',['Protestantské','Žádné','Všechna'],'Kdo nechtěl přestoupit, musel odejít bez majetku. Poddaní odejít nesměli.'],
+ [7,'Kdy skončila třicetiletá válka?','1648',['1620','1618','1695'],'1618 + 30 = 1648.'],
+ [7,'Kdo vyhrál třicetiletou válku?','Nikdo, neměla vítěze',['České stavy','Chodové','Fridrich Falcký'],'Skončila uzavřením míru.'],
+ [8,'Co byla robota?','Povinná práce na polích vrchnosti',['Daň placená králi','Práce v továrně za mzdu','Trest za krádež'],'Poddaní ji dělali zadarmo.'],
+ [8,'Co nevolník NESMĚL bez souhlasu vrchnosti?','Oženit se nebo se přestěhovat',['Modlit se','Pracovat na poli','Slavit Vánoce'],'Nesměl ani prodávat své výrobky a půdu, na které hospodařil.'],
+ [8,'Kdo byl dráb?','Dozorce nad prací poddaných',['Bohatý sedlák','Učitel na vesnici','Řemeslník v cechu'],'Drábové poddané často krutě trestali.'],
+ [8,'Do čeho se sdružovali řemeslníci ve městech?','Do cechů',['Do klášterů','Do stavů','Do pluků'],''],
+ [8,'Kdo stál v pobělohorské společnosti nejvýš?','Panovník a šlechta',['Měšťané','Řemeslníci','Sedláci'],'Největší skupinou byli poddaní, ti ale byli úplně dole.'],
+ [9,'Proč Chodové dříve nemuseli robotovat?','Hlídali zemské hranice',['Byli to šlechtici','Platili vysoké daně','Bydleli v Praze'],'Těmto výhodám se říkalo privilegia.'],
+ [9,'Kdo byl vůdcem Chodů?','Jan Sladký Kozina',['Jan Mydlář','Laminger zvaný Lomikar','Alois Jirásek'],'Lomikar byl jejich protivník, Jirásek o nich napsal knihu.'],
+ [9,'Která kniha vypráví o povstání Chodů?','Psohlavci',['Orbis pictus','Amadeus','Kosmova kronika'],'Napsal ji Alois Jirásek.'],
+ [9,'Kdo Chodům sebral jejich výhody?','Císař Leopold I.',['Marie Terezie','Josef II.','Fridrich Falcký'],'']
+],
+b:[
+ [10,'Ze které země pochází baroko?','Z Itálie',['Z Francie','Z Německa','Ze Španělska'],'Z Francie přišlo osvícenství, to se plete často.'],
+ [10,'Který sloh baroko vystřídalo?','Renezanci',['Gotiku','Románský sloh','Osvícenství'],''],
+ [10,'Kdo přinesl baroko do českých zemí?','Řád jezuitů',['Chodové','Osvícenci','Vysloužilí vojáci'],''],
+ [10,'Proč se na náměstích stavěly morové sloupy?','Jako poděkování za přežití moru',['Na památku bitvy','Jako hodiny','Pro pověšení zvonu'],'Mor byla nebezpečná nakažlivá nemoc.'],
+ [10,'Podle čeho poznáš barokní chrám na první pohled?','Podle kopule',['Podle doškové střechy','Podle ploché střechy','Podle malých oken'],'Mívá zelenkavou barvu.'],
+ [10,'Čím vznikla zelená barva kopulí?','Měděnkou na měděném plechu',['Zeleným nátěrem','Mechem','Skleněnými taškami'],'Měděnka je ochranná vrstva na mědi.'],
+ [10,'Co jsou fresky?','Nástěnné malby',['Kamenné sochy','Ozdoby z omítky','Krajky na rukávech'],'Ozdoby z omítky jsou štuky.'],
+ [10,'Ve kterém městě stojí sloup Nejsvětější Trojice zapsaný v UNESCO?','V Olomouci',['V Praze','V Brně','V Českém Krumlově'],''],
+ [10,'Kde stojí poutní kostel sv. Jana Nepomuckého z UNESCO?','Na Zelené hoře u Žďáru nad Sázavou',['Na Bílé hoře v Praze','Na zámku Kuks','V Chlumci nad Cidlinou'],''],
+ [10,'Co dělali jezuité s nekatolickými a českými knihami?','Pálili je',['Překládali je','Tiskli je','Rozdávali je ve školách'],'Také ale zakládali školy a stavěli kostely.'],
+ [11,'Čím se proslavil Ferdinand Maxmilián Brokoff?','Sochami na Karlově mostě',['Skládáním oper','Malováním bankovek','Psaním učebnic'],''],
+ [11,'Kteří skladatelé patří do baroka?','Vivaldi a Bach',['Mozart a Smetana','Dvořák a Janáček','Balbín a Koniáš'],'Mozart žil až za Josefa II.'],
+ [11,'Na který nástroj se hrálo při bohoslužbách?','Na varhany',['Na klavír','Na kytaru','Na bubny'],''],
+ [11,'Co je brokát?','Těžká hedvábná látka se zlatými nebo stříbrnými vlákny',['Druh paruky','Bota s přezkou','Třírohý klobouk'],''],
+ [11,'Co patřilo k oblečení barokního muže?','Kalhoty ke kolenům a punčochy',['Dlouhé kalhoty a kravata','Korzet a vlečka','Kroj a zástěra'],'Korzet a vlečku nosily ženy.'],
+ [11,'Kde se v baroku zakládala divadla s operou?','Na zámcích',['Na vesnicích','Ve školách','V manufakturách'],'Dochovalo se třeba divadlo v Českém Krumlově.'],
+ [11,'Co měla ukazovat barokní móda?','Bohatství',['Skromnost','Povolání','Věk'],'']
+],
+v:[
+ [12,'Co se stalo se vzděláním po třicetileté válce?','Prudce upadlo',['Zlepšilo se','Nezměnilo se','Stalo se povinným'],'Povinným se stalo až roku 1774.'],
+ [12,'Pro jak staré děti byly nižší školy?','Od 6 do 12 let',['Od 3 do 6 let','Od 10 do 18 let','Od 12 do 15 let'],''],
+ [12,'Kdy chodily děti do školy nejvíc?','V zimě',['V létě','Na jaře','Celý rok stejně'],'Od jara do podzimu pomáhaly v hospodářství.'],
+ [12,'V jakém jazyce se učilo na gymnáziích a univerzitě?','Latinsky',['Česky','Francouzsky','Italsky'],''],
+ [12,'Kdo směl na gymnázia a vysoké školy?','Jen chlapci',['Všechny děti','Jen dívky','Jen děti sedláků'],''],
+ [12,'Která dívka mohla získat vyšší vzdělání?','Ze šlechtické nebo bohaté měšťanské rodiny',['Každá, která chtěla','Jen dcera učitele','Žádná'],''],
+ [12,'Kdo hájil český jazyk?','Bohuslav Balbín',['Matěj Antonín Koniáš','Laminger','Karel VI.'],'Oba, Balbín i Koniáš, byli jezuité. Koniáš ale knihy ničil.'],
+ [12,'Čím je známý Matěj Antonín Koniáš?','Nechával pálit „závadné“ knihy',['Napsal Orbis pictus','Hrál na varhany v Olomouci','Založil Karlovu univerzitu'],''],
+ [12,'Co byly knížky lidového čtení?','České pohádky, pověsti a rytířské romány',['Latinské učebnice','Německé zákony','Noty pro varhany'],'Pomáhaly udržet češtinu.'],
+ [13,'Jak se přezdívá Janu Amosi Komenskému?','Učitel národů',['Selský císař','Zimní král','Otec vlasti'],''],
+ [13,'Co je Orbis pictus?','Obrázková učebnice, česky Svět v obrazech',['Barokní obraz','Škola v Amsterdamu','Opera'],'Čte se „piktus“.'],
+ [13,'Proč musel Komenský odejít ze země?','Nebyl katolík',['Neuměl česky','Prohrál bitvu','Nechtěl učit'],'Většinu života prožil v exilu.'],
+ [13,'Co Komenský do škol NEchtěl?','Fyzické tresty a učení nazpaměť bez porozumění',['Obrázky v učebnicích','Výuku v mateřštině','Školu pro všechny děti'],''],
+ [13,'Co připomíná 28. březen?','Den učitelů, narození Komenského',['Bitvu na Bílé hoře','Zrušení nevolnictví','Posvícení'],'Komenský se narodil 28. 3. 1592.'],
+ [13,'Kde je Komenský pochován?','V Naardenu v Nizozemí',['V Uherském Brodě','V Praze','Ve Vídni'],'Zemřel v Amsterdamu.'],
+ [14,'Na co psali menší žáci?','Na břidlicové tabulky',['Do sešitů','Na konopný papír','Na dřevo'],'Na konopný papír směli psát starší žáci brkem.'],
+ [14,'Z čeho učitel vyráběl inkoust?','Z duběnek',['Z borůvek','Z čekanky','Ze sazí a mléka'],'Duběnky jsou kulaté výrůstky na dubových listech.'],
+ [14,'Co se zapisovalo do knihy hanby?','Prohřešky žáků',['Dobré skutky','Noty','Docházka učitele'],'Pro pochvaly byla zlatá kniha.'],
+ [14,'Jak si přivydělával chudý venkovský učitel?','Hraním v kostele a opisováním',['Prodejem cihel','Hlídáním hranic','Stavbou zámků'],'']
+],
+o:[
+ [15,'Čemu věřili osvícenci?','Rozumu, vzdělání a vědě',['Pověrám','Že církev má mít veškerou moc','Že jen šlechta má práva'],''],
+ [15,'Odkud k nám přišlo osvícenství?','Z Francie',['Z Itálie','Z Polska','Z Nizozemí'],'Z Itálie přišlo baroko.'],
+ [15,'Díky čemu mohla Marie Terezie nastoupit na trůn?','Díky pragmatické sankci',['Díky tolerančnímu patentu','Díky volbě stavů','Díky vyhrané bitvě'],'Dokument vydal její otec Karel VI., protože neměl syna.'],
+ [15,'Ve kterém roce převzala vládu Marie Terezie?','1740',['1774','1781','1620'],''],
+ [15,'Co se stalo roku 1774?','Marie Terezie nařídila povinnou školní docházku',['Josef II. zrušil nevolnictví','Skončila třicetiletá válka','Sedláci povstali u Chlumce'],'Sedláci povstali o rok později, 1775.'],
+ [15,'Na kolik dní v týdnu snížila Marie Terezie robotu?','Na 3 dny',['Na 1 den','Na 5 dní','Úplně ji zrušila'],''],
+ [15,'Která reforma patří Marii Terezii?','Daně platí i vrchnost',['Toleranční patent','Zrušení nevolnictví','Rušení klášterů'],'Ostatní tři zavedl Josef II.'],
+ [15,'Co dostaly domy místo domovních znamení?','Čísla',['Vlajky','Zvonky','Kopule'],'Číslování domů pomáhalo s evidencí obyvatel.'],
+ [15,'Kolik dětí měla Marie Terezie?','16',['5','11','3'],'11 dcer a 5 synů.'],
+ [15,'Které peníze se poprvé objevily za Marie Terezie?','Papírové bankovky',['Zlaté mince','Platební karty','Stříbrné groše'],''],
+ [16,'Čí syn byl Josef II.?','Marie Terezie',['Karla VI.','Leopolda I.','Fridricha Falckého'],'Karel VI. byl jeho dědeček.'],
+ [16,'Jak se přezdívalo Josefu II.?','Selský císař',['Zimní král','Učitel národů','Lomikar'],''],
+ [16,'Co zaručoval toleranční patent?','Svobodu náboženství',['Školu pro všechny','Konec roboty','Papírové peníze'],'Tolerance znamená snášenlivost.'],
+ [16,'Co bylo roku 1781 zrušeno?','Nevolnictví',['Robota','Daně','Povinná školní docházka'],'Pozor, robota zůstala!'],
+ [16,'Co vznikalo místo zrušených klášterů?','Nemocnice a porodnice',['Zámky','Kavárny','Manufaktury'],'Také nalezince a blázince.'],
+ [16,'Jak Josef II. v mládí poznával zemi?','Cestoval pod cizím jménem',['Četl kroniky','Posílal úředníky','Učil na vesnici'],''],
+ [16,'Co Josef II. zakázal u dvora?','Klekat před panovníkem a líbat mu ruku',['Mluvit německy','Nosit klobouk','Hrát na varhany'],''],
+ [20,'Které dva patenty vydal Josef II. v roce 1781?','O zrušení nevolnictví a toleranční',['O školní docházce a o dani','O robotě a o bankovkách','Pragmatickou sankci a toleranční'],'Pragmatickou sankci vydal Karel VI.']
+],
+z:[
+ [17,'Kdo byl na vesnici nejbohatší?','Sedláci',['Rolníci','Bezzemci','Čeledíni'],'Vlastnili statek a větší pole.'],
+ [17,'Kdo si půdu pronajímal od sedláků?','Bezzemci',['Rolníci','Žebráci','Drábové'],'Bezzemek = bez země, bez vlastní půdy.'],
+ [17,'Z čeho byly doškové střechy?','Ze svazků žitné slámy',['Z měděného plechu','Z pálených tašek','Z hlíny'],''],
+ [17,'Co jsou vepřovice?','Cihly z nepálené hlíny',['Jídlo z vepřového','Chlév pro prasata','Dřevěné trámy'],'Omítka je chránila, aby se v dešti nerozmáčely.'],
+ [17,'Proč Josef II. zakázal stavět dřevěné domy?','Často hořely',['Byly drahé','Byly ošklivé','Docházelo dřevo na lodě'],'Lidé pak stavěli zděné domy z cihel.'],
+ [17,'Kde spaly děti v chalupě?','Na lavici nebo na peci',['V truhle','V komoře','Každé ve své posteli'],'Postel měli rodiče.'],
+ [17,'K čemu sloužila stodola?','K ukládání obilí, sena a slámy',['Ke spaní','K vaření','K bohoslužbám'],'Mlat byla část stodoly, kde se mlátilo obilí.'],
+ [17,'K čemu sloužila komora?','K ukládání nářadí a potravin',['K chovu drůbeže','K tanci','K výuce'],''],
+ [18,'Co je úhorový systém?','Třetina pole se neobdělává, leží ladem',['Pole se střídavě zaplavuje','Pole patří celé vesnici','Seje se třikrát ročně'],''],
+ [18,'Co vesničané jedli jen výjimečně?','Maso',['Polévku','Kaši','Luštěniny'],''],
+ [18,'Který svátek byl na vesnici největší?','Posvícení',['Den učitelů','Nový rok','Den císaře'],'Říká se mu také hody.'],
+ [18,'Kde se roku 1775 odehrály největší boje sedláků?','U Chlumce nad Cidlinou',['Na Bílé hoře','V Trhanově','V Olomouci'],'Odtud „Dopadli jak sedláci u Chlumce“.'],
+ [18,'Co ženy dělaly v zimě při společném setkání?','Draly peří',['Sekaly obilí','Pálily cihly','Hrály operu'],'Zpívaly u toho a vyprávěly příběhy.'],
+ [18,'Co byl „svatý kout“?','Stůl s obrázky světců a křížem v kuchyni',['Kaplička na návsi','Místo pro nemocné','Lavice v kostele'],''],
+ [19,'Co byly manufaktury?','Velké dílny',['Kavárny','Školy','Velká pole'],'Pracovali v nich muži, ženy i děti.'],
+ [19,'Která nová skupina lidí vznikala ve městech?','Dělnictvo',['Nevolníci','Šlechta','Chodové'],''],
+ [19,'Kde ve městě bydleli chudí?','Na okraji',['Ve středu','Na zámku','V kavárnách'],'Ve středu bydleli měšťané a majetnější lidé.'],
+ [19,'S čím si hrály děti z bohatých rodin?','S cínovými vojáčky a maňáskovým divadlem',['S kukuřičným šustím','S ořechovými skořápkami','Se sušeným ovocem'],''],
+ [19,'Kde se lidé ve městech nově bavili?','V kavárnách a na plesech',['V kině','Na hřišti','Při draní peří'],''],
+ [20,'Co je melta?','Nápoj z čekanky, cukrové řepy, ječmene a žita',['Druh látky','Polévka z hrachu','Zimní kabát'],'']
+]};
+
+const K = [
+['h','defenestrace','vyhození z okna'],['h','české stavy','šlechta, města a duchovenstvo'],['h','1618','pražská defenestrace, začátek stavovského povstání i třicetileté války'],['h','1620','bitva na Bílé hoře (8. listopadu)'],['h','1621','poprava 27 českých pánů (21. června)'],['h','1648','konec třicetileté války'],['h','nevolník','poddaný, který bez souhlasu vrchnosti nesměl skoro nic'],['h','robota','práce zadarmo na polích vrchnosti'],['h','privilegia','zvláštní práva a výhody'],['h','cech','sdružení řemeslníků'],
+['b','baroko','umělecký sloh z Itálie, plný ozdob a zlata'],['b','freska','nástěnná malba'],['b','štuky','plastické ozdoby z omítky'],['b','brokát','těžká hedvábná látka se zlatými nebo stříbrnými vlákny'],['b','morový sloup','sloup se sochami, poděkování za přežití moru'],['b','měděnka','zelená ochranná vrstva na měděném plechu'],['b','kanýry','krajkové ozdoby na rukávech'],
+['v','jezuité','řád, který šířil vzdělání i katolickou víru, někdy násilím'],['v','rekatolizace','násilné šíření katolické víry'],['v','exil','vyhnanství, život mimo vlast'],['v','Orbis pictus','Komenského učebnice Svět v obrazech'],['v','negramotný','kdo neumí číst a psát'],['v','duběnky','kulaté výrůstky na dubových listech, vyráběl se z nich inkoust'],['v','28. 3. 1592','narození J. A. Komenského'],['v','katedra','stůl pro učitele'],
+['o','osvícenství','směr, který věří v rozum, vzdělání a vědu'],['o','reforma','změna, která má věci zlepšit'],['o','pragmatická sankce','dokument Karla VI., díky němu mohla vládnout i žena'],['o','1740','vlády se ujímá Marie Terezie'],['o','1774','povinná školní docházka'],['o','1781','zrušení nevolnictví a toleranční patent'],['o','toleranční patent','listina zajišťující svobodu náboženství'],
+['z','1775','selské povstání, boje u Chlumce nad Cidlinou'],['z','došky','svazky žitné slámy na střechu'],['z','vepřovice','cihly z nepálené hlíny'],['z','zápraží','vydlážděný prostor podél vstupní stěny'],['z','mlat','část stodoly, kde se ručně mlátilo obilí'],['z','úhor','část pole, která se neobdělává a leží ladem'],['z','posvícení','největší vesnický svátek, hody'],['z','manufaktura','velká dílna, kde pracovalo hodně lidí'],['z','bezzemek','vesničan bez vlastní půdy, pronajímal si ji']];
+
+// Otevřené otázky a vzorové odpovědi (pořadí je id pokroku)
+const O = [
+['h',6,'Jak a kdy začal otevřený odboj proti Habsburkům?','Pražskou defenestrací roku 1618. České stavy při ní vyhodily z okna Hradu královské úředníky a začalo stavovské povstání.'],
+['h','6–7','Kdo prohrál na Bílé hoře a co se potom v zemi změnilo?','České stavy 8. listopadu 1620 prohrály. 27 povstalců bylo popraveno, jejich rodiny přišly o majetek. Habsburkové získali trůn dědičně, povolená byla jen katolická víra, posílila němčina a mnoho lidí odešlo ze země.'],
+['h',7,'Jak to v českých zemích vypadalo po třiceti letech války?','Země byla zpustošená. Vojska ji plenila, zanikly vesnice, ubylo obyvatel, upadal obchod a řemesla. Lidé trpěli hladem, nemocemi a bídou.'],
+['h',8,'Seřaď skupiny lidí po Bílé hoře od nejmocnějších po nejslabší.','Nejvýš panovník a šlechta, pod nimi svobodní měšťané a nejníž poddaní (nevolníci), kterých bylo nejvíc.'],
+['h',8,'V čem se po Bílé hoře lišil život nevolníka a měšťana?','Na vesnici žili hlavně nevolníci: pracovali na půdě vrchnosti, robotovali a bez souhlasu nesměli skoro nic. Ve městech byli nejvýš bohatí majitelé domů, pak řemeslníci v ceších a živnostníci, na okraji společnosti chudina.'],
+['b',10,'Stojíš před kostelem. Podle čeho poznáš, že je barokní?','Podle velikosti, kopule a bohaté výzdoby: zlacení, fresky, štuky a sochy svatých v pohybu. Kostel měl člověka ohromit.'],
+['b','10–11','Co tvořili barokní malíři, sochaři a hudebníci?','Malíři tvořili fresky, oltářní obrazy a portréty. Sochy zdobily kostely, zámky i morové sloupy (Brokoff, Karlův most). V kostelech zněly varhany, na zámcích opera. Skladatelé: Vivaldi a Bach.'],
+['b',11,'Jak by se na zámecký ples oblékla barokní dáma a jak pán?','Drahý brokát, krajky, řasení a paruky. Ženy: korzet, sukně s vlečkou, nápadné líčení. Muži: třírohý klobouk, kabátec, kalhoty ke kolenům, punčochy, boty s přezkou.'],
+['v','12–14','Kam mohly chodit do školy děti v 17. století a co se tam učily?','Do nižších škol chodily děti od 6 do 12 let: čtení, psaní, počítání, zpěv, náboženství. Docházka nebyla povinná a chodilo se hlavně v zimě. Gymnázia a vysoké školy byly jen pro chlapce a učilo se latinsky.'],
+['v',13,'Představ Jana Amose Komenského někomu, kdo o něm nikdy neslyšel.','Český pedagog, kněz a spisovatel, „Učitel národů“ (1592–1670). Chtěl školu hrou, výuku v mateřštině, pro všechny děti a bez fyzických trestů. Napsal Orbis pictus. Jako nekatolík musel odejít do exilu, pochován je v Naardenu.'],
+['o',15,'V co věřili osvícenci a odkud se k nám jejich myšlenky dostaly?','Věřili v rozum, vzdělání a vědu a bojovali proti pověrám. Chtěli, aby lidé byli svobodní a měli stejná práva. Jejich myšlenky k nám přišly z Francie ve 2. polovině 18. století.'],
+['o',15,'Co všechno se v zemi změnilo za Marie Terezie?','Povinná školní docházka (1774), robota jen 3 dny v týdnu, zákaz tělesných trestů a mučení, daně i pro vrchnost, stálé vojsko a pevnosti, číslování domů, evidence obyvatel, papírové bankovky.'],
+['o',16,'Proč lidé měli rádi Josefa II. a co zavedl v roce 1781?','Měl otevřenou povahu, cestoval mezi lidmi a neměl rád okázalost, proto se mu říkalo „selský císař“. V roce 1781 zrušil nevolnictví a vydal toleranční patent (svoboda náboženství). Rušil kláštery a místo nich zřizoval nemocnice a porodnice.'],
+['z','17–18','Jak vypadal všední den a práce na poli v 18. století?','Pracovalo se šest dní v týdnu, na poli a kolem dobytka. Bydlelo se v chalupách z vepřovic, často jen v jedné světnici. Zemědělství bylo zaostalé: motyky, srpy, kosy, háky a jednoduché pluhy. Třetina pole ležela ladem (úhorový systém).'],
+['z',18,'Co se na vesnici v 18. století nosilo, jedlo a slavilo?','Nosil se kroj, na svátek zdobnější. Jedla se polévka, luštěniny, kaše, chléb, později brambory, maso skoro ne. Slavilo se posvícení, Vánoce a Velikonoce, v neděli se chodilo na mši. V zimě se dralo peří.'],
+['z',19,'Proč se lidé stěhovali do měst a co je tam čekalo?','Přicházeli za prací do manufaktur a vznikala nová skupina lidí, dělnictvo. Pracovali dlouho za málo peněz a žili na okraji měst. Bohatší bydleli ve středu. Zlepšovala se hygiena, vznikaly kavárny a pořádaly se plesy.']];
+const X = [
+['Na které bankovce je Komenský?','Na dvousetkoruně (200 Kč).'],
+['Proč se v Brně zvoní poledne už v 11?','Podle pověsti Švédové při obléhání roku 1645 slíbili, že odtáhnou, když město nedobydou do poledne. Brňané proto zazvonili poledne o hodinu dřív.'],
+['Který kronikář žil za prvních Přemyslovců?','Kosmas, autor Kosmovy kroniky.'],
+['Stojí mariánský sloup na Staroměstském náměstí?','Učebnice píše, že už neexistuje. Starý sloup byl stržen roku 1918, ale od roku 2020 tam stojí jeho kopie.']];
+
+// Plán 14 kroků: [co dělat, téma/ta, akce, tlačítko]
+const P = [
+['Přečti si učebnici s. 6–9 a zkus první otázky','h','kviz'],['Letopočty: projdi scény v divadle a kartičky','h','karty'],
+['Baroko: přečti s. 10–11 a otázky','b','kviz'],['Komenský a škola: s. 12–14 a otázky','v','kviz'],
+['Opakování: první tři témata dohromady','hbv','kviz'],['Osvícenství: s. 15–16 a otázky','o','kviz'],
+['Marie Terezie, nebo Josef II.? Hra na třídění','o','hry'],['Vesnice: s. 17–18, chalupa a pole','z','chalupa'],
+['Město: s. 19 a otázky','z','kviz'],['Kartičky ze všech témat','hbvoz','karty'],
+['Vysvětluj nahlas: otevřené otázky','hbvoz','vysvetli'],['Test nanečisto','hbvoz','test'],
+['Oprav si chyby: otázky, které ještě nesedí','hbvoz','kviz'],['Poslední test nanečisto a brzy spát','hbvoz','test']];
+const REF = [['Povinná školní docházka',0],['Toleranční patent',1],['Zrušení nevolnictví',1],['Robota jen 3 dny v týdnu',0],['Číslování domů',0],['Rušení klášterů',1],['První papírové bankovky',0],['Zrušení trestu smrti',1],['Daně platí i vrchnost',0],['Zákaz stavět dřevěné domy',1],['Zákaz tělesných trestů a mučení vězňů',0],['Nemocnice a porodnice místo klášterů',1],['Stálé vojsko a pevnosti',0],['Zákaz klekat před panovníkem',1]];
+const RAD = [['Události od nejstarší',['Pražská defenestrace','Bitva na Bílé hoře','Poprava 27 českých pánů','Konec třicetileté války','Povstání Chodů','Nástup Marie Terezie','Povinná školní docházka','Selské povstání u Chlumce','Zrušení nevolnictví'],['1618','1620','1621','1648','1692–95','1740','1774','1775','1781']],
+['Vesničané od nejbohatších',['Sedláci','Rolníci','Bezzemci','Nemajetní'],['statek a větší pole','chalupa a políčko','půdu si pronajímali','čeledíni, děvečky, žebráci']]];
+</script>
+<script>
+// Animované scény divadla. Základní stav každé scény je její konec, takže fungují i bez animací.
+const man=(x,y,s,c,o={})=>`<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><g class="${o.cl||''}" style="${o.st||''}">
+<path d="M-9-42h8v40h-11v-4l3-2zM2-42h8v34l5 4v2H2z" fill="${o.leg||'#f3efe6'}"/><path d="M-13-3h12v4h-13zM2-3h14v4H2z" fill="#2b1a1a"/>
+<path d="M-13-84q13-8 27 0l5 46q-18 7-37 0z" fill="${c}"/><path d="M3-86q8 0 11 2l5 46q-8 3-14 3z" fill="#000" opacity=".18"/>
+<path d="M-12-80l-9 27 6 3 8-20z" fill="${c}"/><path d="M12-80l${o.arm||'10 27'} -6 3-10-18z" fill="${c}"/>
+<circle cx="1" cy="-96" r="11" fill="#f0c39c"/><path d="M-11-96q-1-14 12-14t12 12q-10-5-15-4-3 8-7 12z" fill="${o.hair||'#5a3420'}"/>${o.x||''}</g></g>`;
+const lady=(x,y,s,c,o={})=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${o.cl||''}"><path d="M-9-62Q-42-30-46 0H48Q44-30 11-62z" fill="${c}"/><path d="M4-62Q18-30 20 0H48Q44-30 11-62z" fill="#000" opacity=".16"/><path d="M-10-86q11-6 22 0l-2 26H-8z" fill="${c}"/><path d="M-9-82l-14 26 5 4 14-18zM11-82l15 24-5 5-14-17z" fill="#f0c39c"/><circle cx="1" cy="-97" r="11" fill="#f0c39c"/><path d="M-12-92q-4-24 13-24t14 22q-7-11-13-11t-14 13z" fill="${o.hair||'#f4f0ea'}"/>${o.x||''}</g></g>`;
+const hat='<path d="M-19-104q20-7 40 0l-9-3q-1-14-11-14t-11 14z" fill="#33211c"/>', tri='<path d="M-18-106Q0-122 21-106 2-101-18-106z" fill="#222a4a"/>';
+const cap='<path d="M-12-101q1-13 13-13t13 13z" fill="#8a5a2c"/>', crown='<path d="M-11-107l-2-14 7 6 7-9 7 9 7-6-2 14z" fill="#f4bf3a"/>';
+const sky=(a,b)=>`<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="450" fill="url(#sk)"/>`;
+const house=(x,y,s,w,r,f='')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-50h90V0z" fill="${w}"/><path d="M60 0v-50h30V0z" fill="#000" opacity=".15"/><path d="M-8-48L45-92 98-48z" fill="${r}"/><path d="M14-34h16v16H14zM62-34h16v16H62z" fill="#3a2b30"/>${f}</g>`;
+const fork='<path d="M22-20L30-128M30-128q10-8 26 0-14-2-26 5z" stroke="#7a522c" stroke-width="4" fill="#b9c2c8"/>', gun='<path d="M16-40L32-124" stroke="#4a3426" stroke-width="5"/>';
+const S = [
+{y:'1618',t:'Pražská defenestrace',p:6,c:'Nespokojení čeští stavové vtrhli na Pražský hrad a vyhodili královské úředníky z okna. Tím začalo stavovské povstání.',
+ g:()=>sky('#8fc4dc','#f6dfb4')+`<path d="M0 450V70h470v380z" fill="#d9b988"/><path d="M400 70h70v380h-70z" fill="#b8925f"/><path d="M0 52h486v22H0z" fill="#a34a34"/>
+ <path d="M150 110h170v150H150z" fill="#fff3d9"/><path d="M162 122h146v138H162z" fill="#3b2a35"/><path d="M40 130h60v90H40zM40 300h60v80H40zM200 320h70v80h-70z" fill="#6d5a55"/>
+ ${man(205,268,1.05,'#6a2540',{x:hat})}${man(265,268,1.05,'#31564f',{x:hat,arm:'30 8'})}<path d="M140 256h190v16H140z" fill="#c79a62"/>
+ <path d="M0 410h800v40H0z" fill="#7d8c4d"/><ellipse cx="610" cy="418" rx="115" ry="30" fill="#8b6b35"/><path d="M500 420q50-50 110-46t110 46z" fill="#b08a45"/>
+ <g class="fall1">${man(560,392,.95,'#96352f',{st:'transform:rotate(-78deg)'})}</g><g class="fall2">${man(690,398,.95,'#2d4a77',{st:'transform:rotate(-100deg)'})}</g><g class="paper"><path d="M430 330l34-10 8 26-34 10z" fill="#fff"/></g>`},
+{y:'1620',t:'Bitva na Bílé hoře',p:6,c:'8. listopadu se stavovské vojsko utkalo s císařským. Za dvě hodiny bylo rozhodnuto: stavy prohrály a Fridrich Falcký uprchl.',
+ g:()=>sky('#9fb0bd','#ead9c0')+`<path d="M0 260q200-80 420-30t380-20v240H0z" fill="#9aa56a"/><g transform="translate(400 232)"><path d="M-55 0v-44l55-10 55 10V0z" fill="#f7f3ea"/><path d="M-62-42L0-112 62-42 0-52z" fill="#4b5c66"/><path d="M0-52l55 10V0H0z" fill="#000" opacity=".12"/><path d="M-36-30h10v12h-10zM22-30h10v12H22z" fill="#a3342e"/></g>
+ <path d="M0 330q400-50 800 0v120H0z" fill="#7a8a4a"/>
+ <g class="armyL">${[0,1,2,3].map(i=>man(60+i*62,400+(i%2)*28,1.05,'#2f5d8a',{x:hat+gun})).join('')}<path d="M120 300V170" stroke="#5a3c22" stroke-width="6"/><path class="flag" d="M122 172q40-14 80 6v46q-40-18-80-4z" fill="#fff"/></g>
+ <g class="armyR">${[0,1,2,3,4].map(i=>man(500+i*62,400+(i%2)*28,1.05,'#b3302c',{x:hat+gun,flip:1})).join('')}<path d="M690 300V170" stroke="#5a3c22" stroke-width="6"/><path class="flag" d="M692 172q40-14 80 6v46q-40-18-80-4z" fill="#f4bf3a"/></g>
+ ${[[330,340],[400,322],[470,344]].map((c,i)=>`<circle class="puff" style="animation-delay:${1.4+i*.35}s" cx="${c[0]}" cy="${c[1]}" r="34" fill="#fff" opacity=".75"/>`).join('')}`},
+{y:'1621',t:'27 českých pánů',p:7,c:'21. června bylo na Staroměstském náměstí popraveno 27 povstalců, mezi nimi i lékař Jan Jesenský. Každá zhaslá svíčka je za jednoho z nich.',
+ g:()=>sky('#2b2a4c','#6d5a7a')+`<path d="M0 330V200h110v-40h90v40h60v130z" fill="#463c5e"/><path d="M550 330V190h90v-30h80v30h80v140z" fill="#3d3454"/><path d="M300 330V170h32v-50l22-70 22 70v50h48v-50l22-70 22 70v50h32v160z" fill="#51456b"/><path d="M340 200h28v40h-28zM432 200h28v40h-28z" fill="#f4bf3a" opacity=".7"/><path d="M0 325h800v125H0z" fill="#6a5a66"/>
+ ${Array.from({length:27},(_,i)=>{const x=64+(i%9)*84+(Math.floor(i/9)%2)*12,y=352+Math.floor(i/9)*38;return `<path d="M${x-5} ${y+8}v-24h10v24z" fill="#fbf3e2"/><path class="flame" style="animation-delay:${.6+i*.13}s" d="M${x} ${y-36}q11 12 0 19-11-7 0-19z" fill="#ffc94d"/>`}).join('')}`},
+{y:'1648',t:'Konec třicetileté války',p:7,c:'Po 30 letech byl uzavřen mír. Válka neměla vítěze. Zůstaly po ní vypálené vesnice, hlad, nemoci a bída.',
+ g:()=>sky('#e59a63','#f8dfae')+`<circle class="sun" cx="560" cy="200" r="52" fill="#fff1c4"/><path d="M0 270q180-60 400-10t400-30v220H0z" fill="#a98a56"/>
+ <g transform="translate(90 330) scale(1.7)"><path d="M0 0v-50l14-6 8 10 12-16 14 12 20-8 22 14V0z" fill="#6b5248"/><path d="M14-34h16v16H14z" fill="#2c1f20"/><path d="M-8-46L30-80M98-46L60-84" stroke="#33211c" stroke-width="6"/></g><path class="smoke" d="M170 220q-30-40 0-80t-10-90q50 40 30 90t10 80z" fill="#5b4a4c" opacity=".5"/>
+ <path d="M0 340q300-40 800 10v100H0z" fill="#8c7443"/>${man(420,420,1.25,'#7b6248',{x:cap,leg:'#b8a07a'})}${lady(500,424,1.05,'#8c5a4a',{hair:'#c74b3c'})}
+ <g class="dove"><path d="M610 130q30-10 44 10l22-6-14 18q-8 28-46 22-18-4-34 6 6-26 28-34-14-26-34-40 34 2 34 24z" fill="#fff"/><path d="M672 136l22 14m-12-7l4-10m2 14l-8 8" stroke="#4f7d3c" stroke-width="4" fill="none"/></g>`},
+{y:'1692–95',t:'Povstání Chodů',p:9,c:'Chodové hlídali hranice a nemuseli robotovat. Když o výhody přišli, vzbouřili se proti Lomikarovi. Jejich vůdce Jan Sladký Kozina byl popraven.',
+ g:()=>sky('#a9d3df','#f2ecd0')+`<path d="M0 260L140 150l120 80 160-120 170 130 90-60 120 70v200H0z" fill="#5f8f86"/><path d="M0 330q380-90 800-10v130H0z" fill="#86a356"/>${[40,110,610,690,760].map((x,i)=>`<path d="M${x} ${340+i%2*20}l-42-0 26-50h-14l30-60 30 60h-14l26 50z" fill="${i%2?'#2f5a42':'#3d6e4f'}"/>`).join('')}
+ <path d="M0 400q400-40 800 10v40H0z" fill="#6b8a43"/>${man(300,430,1.9,'#f0e4c0',{x:hat+'<path class="wave" d="M20-60L36-140M30-140l22 4-20 14z" stroke="#7a522c" stroke-width="4" fill="#b9c2c8"/>'})}
+ <g transform="translate(420 432)"><path d="M0 0V-40q-4-30 26-36l30 0q30 4 34 40V0H76v-28H20V0z" fill="#b07a3e"/><path d="M8-60q-26-6-24-30l-22 0q-4-14 16-18l6-14 10 10q26 4 28 38z" fill="#b07a3e"/><circle cx="-10" cy="-100" r="3"/><path class="tail" d="M88-60q26-6 24-34" stroke="#b07a3e" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+ ${man(150,425,1.4,'#e9d9ad',{x:cap+fork})}`},
+{y:'1740',t:'Marie Terezie na trůně',p:15,c:'Karel VI. neměl syna. Díky jeho pragmatické sankci mohla nastoupit dcera, jediná žena na českém trůně. Pustila se do reforem.',
+ g:()=>`<rect width="800" height="450" fill="#1f6e72"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*105} 0h50v370h-50z" fill="#25797c"/>`).join('')}<path d="M0 370h800v80H0z" fill="#8a4b2e"/><path d="M230 450l70-90h200l70 90z" fill="#a51f3b"/>
+ <path d="M320 370V130q80-70 160 0v240z" fill="#f4bf3a"/><path d="M338 370V142q62-50 124 0v228z" fill="#a51f3b"/>${lady(400,405,2,'#2b4f9c',{hair:'#f7f3ec'})}
+ <g class="crown"><path d="M372 180l-6-40 20 16 14-26 14 26 20-16-6 40z" fill="#ffd45e"/><circle cx="400" cy="128" r="5" fill="#fff"/></g>
+ ${man(170,425,1.35,'#a5522f',{x:tri,hair:'#f4f0ea'})}<g class="scroll2"><path d="M560 190h150v170H560z" fill="#fffbea"/><path d="M552 180h166v18H552zM552 352h166v18H552z" fill="#d8c08a"/><text x="635" y="240" text-anchor="middle" font-size="25" fill="#7b1d33" font-family="Yeseva One,serif">Reformy</text><path d="M585 268h100M585 290h100M585 312h70" stroke="#8a7a62" stroke-width="5"/></g>`},
+{y:'1774',t:'Všechny děti do školy',p:15,c:'Marie Terezie nařídila povinnou školní docházku pro děti od 6 do 12 let. Díky tomu se víc lidí naučilo číst a psát.',
+ g:()=>`<rect width="800" height="450" fill="#f2d9a0"/><path d="M0 0h800v30H0zM90 0h30v60H90zM660 0h30v60h-30z" fill="#7a4a2a"/><path d="M0 370h800v80H0z" fill="#a8713f"/><path d="M640 80h110v120H640z" fill="#7a4a2a"/><path d="M650 90h42v48h-42zM698 90h42v48h-42zM650 144h42v46h-42zM698 144h42v46h-42z" fill="#a9dbe6"/>
+ <path d="M290 70h310v170H290z" fill="#7a4a2a"/><path d="M302 82h286v146H302z" fill="#26423c"/><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path class="chalk" d="M330 200l34-90 34 90M342 170h44"/><path class="chalk" style="animation-delay:1s" d="M432 200v-90q50 0 40 26-8 18-38 16 50 0 48 26-4 22-50 22"/><path class="chalk" style="animation-delay:2s" d="M566 126q-34-28-52 14-10 60 52 50"/></g>
+ ${man(190,425,1.9,'#3b5f8a',{hair:'#ded7cc',arm:'40 -8',x:'<path d="M46-88L100-118" stroke="#7a522c" stroke-width="3"/>'})}
+ ${[['#b3302c',380],['#4f7d3c',480],['#7a4a8a',580],['#d98a2b',680]].map((k,i)=>man(k[1],440,1.15,k[0],{cl:'bob',st:`animation-delay:${i*.25}s`,hair:['#5a3420','#e0b050','#33211c','#a34a24'][i]})).join('')}<path d="M330 385h420v18H330zM345 403h14v47h-14zM720 403h14v47h-14z" fill="#6b3f22"/>${[360,460,560,660].map(x=>`<path d="M${x} 364h40v22h-40z" fill="#39444d"/>`).join('')}`},
+{y:'1775',t:'Selské povstání',p:18,c:'Sedláci chtěli zaútočit na zámek v Chlumci nad Cidlinou. Vojsko je porazilo, a proto se říká „Dopadli jak sedláci u Chlumce“.',
+ g:()=>sky('#d67d5a','#f7d79a')+`<path d="M0 290q300-60 800-20v180H0z" fill="#a3934a"/><g transform="translate(520 290)"><path d="M0 0v-110h230V0z" fill="#fbeccb"/><path d="M80 0v-140h70V0z" fill="#fff6e0"/><path d="M-10-108l24-34h202l24 34z" fill="#8f3b30"/><path d="M72-138q43-70 86 0z" fill="#5c9a86"/><path d="M160-110h70V0h-70z" fill="#000" opacity=".1"/>${[16,46,164,196].map(x=>`<path d="M${x}-84h18v28h-18zM${x}-40h18v26h-18z" fill="#5b6d80"/>`).join('')}<path d="M100-48h30V0h-30z" fill="#6b3f22"/></g>
+ <path d="M0 340q400-40 800 0v110H0z" fill="#8a7c3c"/><g class="armyL">${[0,1,2,3].map(i=>man(50+i*78,418+(i%2)*20,1.3,['#8a5a3c','#6b6f45','#9a4a35','#5c5a70'][i],{x:cap+fork,leg:'#cbb48a'})).join('')}</g><g class="armyR">${[0,1,2].map(i=>man(590+i*72,418+(i%2)*20,1.3,'#f3efe6',{x:tri+gun,flip:1,leg:'#b3302c'})).join('')}</g>`},
+{y:'1781',t:'Konec nevolnictví',p:16,c:'Josef II. zrušil nevolnictví. Lidé se mohli stěhovat, ženit i učit řemeslu bez svolení vrchnosti. Robota ale zůstala. Ve stejném roce přišel i toleranční patent.',
+ g:()=>sky('#79c0dc','#fdf0c4')+`<circle class="sun" cx="650" cy="120" r="50" fill="#ffd45e"/><path d="M0 290q200-70 420-20t380-30v210H0z" fill="#93b45a"/>${house(560,300,1,'#fff6e0','#b3472f')}${house(670,310,.9,'#f6dfb4','#8f3b30')}<path d="M0 350q400-50 800 0v100H0z" fill="#79994a"/><path d="M330 450q100-90 330-140h30q-160 60-190 140z" fill="#e6cf95"/>
+ ${man(130,430,1.85,'#b3302c',{x:tri,hair:'#f4f0ea',arm:'34 10'})}<g class="scroll2"><path d="M196 230h92v120h-92z" fill="#fffbea"/><path d="M190 222h104v14H190zM190 344h104v14H190z" fill="#d8c08a"/><text x="242" y="270" text-anchor="middle" font-size="22" fill="#7b1d33" font-family="Yeseva One,serif">1781</text><path d="M210 290h64M210 306h64M210 322h40" stroke="#8a7a62" stroke-width="4"/></g>
+ ${man(460,425,1.6,'#e8a23a',{x:cap,leg:'#8a6a48',arm:'22 -34',cl:'jump'})}<g fill="none" stroke="#59636c" stroke-width="9"><g class="chL"><ellipse cx="392" cy="420" rx="18" ry="11"/><ellipse cx="366" cy="426" rx="18" ry="11"/></g><g class="chR"><ellipse cx="528" cy="426" rx="18" ry="11"/><path d="M546 420q8-16 24-6"/></g></g>`}
+];
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const tn=Object.fromEntries(T.map(t=>[t.id,t.n])),all='hbvoz';
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const pl=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
+/* pokrok: q[id]=[řada správných,čas], p[krok]=[hotovo,čas], d=[den testu,čas] */
+let st={q:{},p:{},o:{},d:['2027-01-06',0]};
+const merge=(a,b)=>{const r={d:(b?.d?.[1]||0)>(a.d[1]||0)?b.d:a.d};for(const k of['q','p','o']){r[k]={...a[k]};for(const[i,v]of Object.entries(b?.[k]||{}))if(!r[k][i]||v[1]>r[k][i][1])r[k][i]=v}return r};
+try{st=merge(st,JSON.parse(localStorage.getItem('divadlo')||'{}'))}catch{}
+let doc=null,tm,busy=false,dirty=false;
+const push=async()=>{if(!doc)return;if(busy){dirty=true;return}busy=true;dirty=false;try{await doc.set(JSON.parse(JSON.stringify(st)));$('sync').textContent='Pokrok je uložený.'}catch{$('sync').textContent='Pokrok je zatím uložený jen v tomto zařízení.'}busy=false;if(dirty)push()};
+const save=()=>{try{localStorage.setItem('divadlo',JSON.stringify(st))}catch{}clearTimeout(tm);tm=setTimeout(push,1200);plan()};
+(async()=>{try{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!db||!id)return;const d=db.doc('data/users/'+id+'/progress'),s=await d.get();if(!s.exists&&s.metadata?.fromCache)return;if(s.exists)st=merge(st,s.data());doc=d;plan();opened();push()}catch{}})();
+/* divadlo */
+let si=0,sw;
+const show=(i,now)=>{si=(i+S.length)%S.length;const s=S[si];const put=()=>{$('scene').innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.t}">${s.g()}</svg>`;$('sy').textContent=s.y;$('st').textContent=s.t;$('sc').textContent=s.c+' (s. '+s.p+')';$('stage').classList.remove('shut')};
+ [...$('years').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===si));clearTimeout(sw);if(now||calm)put();else{$('stage').classList.add('shut');sw=setTimeout(put,560)}};
+$('years').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.y}</button>`).join('');
+$('years').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('next').onclick=()=>show(si+1);$('again').onclick=()=>show(si);show(0,true);
+/* plán */
+const known=(t)=>Q[t].filter((_,i)=>(st.q[t+i]?.[0]||0)>1).length;
+const plan=()=>{const t=day(st.d[0]),now=new Date();now.setHours(0,0,0,0);const left=Math.round((t-now)/864e5);
+ $('cnt').textContent=left>0?`Do testu ${pl(left,'zbývá','zbývají','zbývá')} ${left} ${pl(left,'den','dny','dní')}`:left===0?'Test je dnes. Hodně štěstí!':'Test už proběhl';
+ if($('date').value!==st.d[0])$('date').value=st.d[0];
+ /* co nebylo splněné před dneškem, se rozloží mezi dnešek a den před testem; odškrtnutí během dne ostatní data neposune */
+ const n=Math.max(1,left),done=i=>!!st.p[i]?.[0],U=P.map((_,i)=>i).filter(i=>!done(i)||st.p[i][1]>=+now),m=U.length;
+ const off=i=>{const j=U.indexOf(i);return n<m?Math.floor(j*n/m):m>1?Math.floor(j*(n-1)/(m-1)):i===P.length-1?n-1:0};
+ const fmt=d=>d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'});
+ const when=i=>{if(done(i)){const d=new Date(st.p[i][1]);return 'splněno '+(d>=now?'dnes':d.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'}))}if(left<0)return 'nesplněno';const k=off(i),d=new Date(now);d.setDate(d.getDate()+k);return (k?'':'dnes, ')+fmt(d)+(i===first?', teď na řadě':'')};
+ const first=P.findIndex((_,i)=>!st.p[i]?.[0]);
+ $('days').innerHTML=P.map((p,i)=>`<li class="${i===first?'now':''}"><button class="tick" data-t="${i}" aria-pressed="${done(i)}" aria-label="Hotovo: ${p[0]}">${done(i)?'✓':''}</button><span><small>${when(i)}</small>${p[0]}</span><button data-g="${i}" class="${i===first?'go':''}">Začít</button></li>`).join('');
+ $('bars').innerHTML=T.map(t=>{const k=known(t.id),n=Q[t.id].length;return `<div><span>${t.n}</span><i><b style="width:${k/n*100}%"></b></i><span>${k} z ${n}</span></div>`}).join('')};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){const i=b.dataset.t;st.p[i]=[st.p[i]?.[0]?0:1,Date.now()];save();$('days').querySelector(`[data-t="${i}"]`).focus();return}
+ const[,t,a]=P[b.dataset.g];if(a==='kviz'||a==='test'){sel=new Set(t);topics();begin(a==='test')}if(a==='karty'){ks=t;ktopics();deal()}$(a==='test'?'kviz':a).scrollIntoView()};
+$('date').onchange=e=>{if(e.target.value){st.d=[e.target.value,Date.now()];save()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)plan()});
+/* učivo */
+$('notes').innerHTML=T.map((t,i)=>`<details${i?'':' open'}><summary>${t.n} <small>s. ${t.s}</small></summary><div class="notes">${t.p.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div></details>`).join('');
+/* kvíz */
+let sel=new Set(all),run;
+const topics=()=>{$('qt').innerHTML=`<button data-a aria-pressed="${sel.size===5}">Všechno</button>`+T.map(t=>`<button data-k="${t.id}" aria-pressed="${sel.size<5&&sel.has(t.id)}">${t.n}</button>`).join('')};
+$('qt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('a'in b.dataset)sel=new Set(all);else{const k=b.dataset.k;if(sel.size===5)sel=new Set(k);else{sel.has(k)?sel.delete(k):sel.add(k);if(!sel.size)sel=new Set(all)}}topics();begin()};
+const get=id=>Q[id[0]][+id.slice(1)];
+const pick=(test)=>{if(test)return shuf(T.flatMap(t=>shuf(Q[t.id].map((_,i)=>t.id+i)).slice(0,4)));
+ const w=id=>{const s=st.q[id];return !s?1:s[0]===0?0:s[0]===1?2:3};
+ return shuf(shuf([...sel].flatMap(t=>Q[t].map((_,i)=>t+i))).sort((a,b)=>w(a)-w(b)||(w(a)>1?st.q[a][1]-st.q[b][1]:0)).slice(0,10))};
+const begin=(test=false)=>{run={l:pick(test),i:0,ok:0,bad:[],rep:new Set,test};run.n=run.l.length;ask()};
+const ask=()=>{const id=run.l[run.i],q=get(id);run.o=shuf([q[2],...q[3]]);run.done=false;
+ $('quiz').innerHTML=`<div class="prog"><i style="width:${run.i/run.l.length*100}%"></i></div><small>${run.test?'Test: ':''}${run.i+1} z ${run.l.length}, ${tn[id[0]]}${run.rep.has(id)?', opakování':''}</small><h3 style="font-size:clamp(23px,3vw,30px);margin-top:6px">${q[1]}</h3><div class="opts">${run.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><div class="fb"></div>`};
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if('n'in b.dataset){run.i++;run.i<run.l.length?ask():end();$('quiz').querySelector('button')?.focus({preventScroll:true});return}
+ if('r'in b.dataset){run={l:run.bad,i:0,ok:0,bad:[],rep:new Set,n:run.bad.length};ask();return}
+ if('s'in b.dataset){begin(b.dataset.s==='1');return}
+ if(!b.dataset.o||run.done)return;run.done=true;const id=run.l[run.i],q=get(id),good=run.o[b.dataset.o]===q[2],rep=run.rep.has(id);
+ if(!rep){st.q[id]=[good?Math.min(3,(st.q[id]?.[0]||0)+1):0,Date.now()];if(good)run.ok++;else run.bad.push(id);save()}
+ if(run.test){run.i++;run.i<run.l.length?ask():end();$('quiz').querySelector('button')?.focus({preventScroll:true});return}
+ if(!good&&!rep){run.l.push(id);run.rep.add(id)}
+ $('quiz').querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true;if(run.o[i]===q[2])x.className='good';else if(x===b)x.className='no'});
+ $('quiz').querySelector('.fb').innerHTML=`<b>${good?'Správně!':'Tentokrát ne. Správně je: '+q[2]+'.'}</b> ${q[4]} <small>(učebnice s. ${q[0]})</small><div class="row"><button class="go" data-n>${run.i+1<run.l.length?'Další otázka':'Ukázat výsledek'}</button></div>`;
+ $('quiz').querySelector('[data-n]').focus({preventScroll:true})};
+const end=()=>{const p=run.ok/run.n;$('quiz').innerHTML=`<div class="big">${run.ok} z ${run.n}</div><p>${p===1?'Bez jediné chyby, výborně!':p>=.8?'Skvělá práce, chybí už jen kousek.':p>=.5?'Dobrý základ. Projdi si chyby níž.':'Přečti si výpisky k tématu a zkus to znovu. Každým kolem to půjde líp.'}</p>
+ ${run.bad.length?`<h3>Na co se ještě podívat</h3><ul class="miss">${run.bad.map(id=>{const q=get(id);return `<li>${q[1]}<br><b>${q[2]}</b> (s. ${q[0]}). ${q[4]}</li>`}).join('')}</ul>`:''}<div class="row">${run.bad.length?'<button class="go" data-r>Zopakovat chyby</button>':''}<button data-s="0">Nové kolo</button><button data-s="1">Test nanečisto</button></div>`};
+$('start').onclick=()=>begin();$('test').onclick=()=>begin(true);
+/* kartičky */
+let ks=all,deck=[],kn=0,on=false;
+const ktopics=()=>{$('kt').innerHTML=[[all,'Všechny'],...T.map(t=>[t.id,t.n])].map(k=>`<button data-k="${k[0]}" aria-pressed="${ks===k[0]}">${k[1]}</button>`).join('')};
+const card=()=>{const c=deck[0];$('flip').className=on?'on':'';$('kyes').disabled=$('kno').disabled=!c;
+ $('flip').innerHTML=c?(on?`${c[2]}<small>${c[1]}</small>`:`<span class="y">${c[1]}</span><small>Klepni a otoč</small>`):'<span class="y">Hotovo!</span><small>Klepni a začni znovu</small>';
+ $('kinfo').textContent=c?`Zbývá ${deck.length} z ${kn}`:`Všech ${kn} kartiček máš za sebou.`};
+const deal=()=>{deck=shuf(K.filter(k=>ks.includes(k[0])));kn=deck.length;on=false;card()};
+$('kt').onclick=e=>{const b=e.target.closest('button');if(b){ks=b.dataset.k;ktopics();deal()}};
+$('flip').onclick=()=>{if(!deck.length)return deal();on=!on;card()};
+$('kyes').onclick=()=>{deck.shift();on=false;card()};$('kno').onclick=()=>{deck.push(deck.shift());on=false;card()};
+/* chalupa */
+const C=[['Došky','Střecha je pokrytá došky, to jsou svazky žitné slámy.'],['Stěny z vepřovic','Vepřovice jsou cihly z nepálené hlíny. Omítka je chránila, aby se v dešti nerozmáčely.'],['Malá okna','Okna byla malá. Pod nimi bývala bylinková zahrádka.'],['Zápraží','Vydlážděný prostor podél vstupní stěny.'],['Studna','Vykopaná studna krytá dřevěným bedněním.'],['Zahrádka','Pod okny se pěstovaly bylinky.'],['Stodola','Ukládalo se v ní obilí, seno a sláma. Uprostřed byl mlat, kde se obilí ručně mlátilo.'],['Zahrada','Za stodolou rostly ovocné stromy a někdy tu stály včelí úly.']];
+const part=(i,s)=>`<g class="part" data-c="${i}">${s}</g>`;
+$('csvg').innerHTML=`<svg viewBox="0 0 900 380" role="img" aria-label="Chalupa se stodolou, studnou a zahradou"><rect width="900" height="380" fill="#a9dbe6"/><path d="M0 250q240-90 480-30t420-20v180H0z" fill="#8fb257"/>
+${part(7,`<path d="M790 270v-70h16v70z" fill="#7a522c"/><circle cx="798" cy="170" r="48" fill="#4f7d3c"/><circle cx="780" cy="160" r="8" fill="#c42650"/><circle cx="816" cy="180" r="8" fill="#c42650"/><path d="M846 280v-46h38v46z" fill="#d9a441"/><path d="M838 234l27-20 27 20z" fill="#7a522c"/>`)}
+${part(6,`<path d="M560 290V170h200v120z" fill="#9a6a3c"/><path d="M536 174l54-84h140l54 84z" fill="#6d4a2b"/><path d="M620 290v-90h80v90z" fill="#5a3a20"/><path d="M660 200v90" stroke="#9a6a3c" stroke-width="4"/>`)}
+<path d="M0 290q450-30 900 0v90H0z" fill="#79994a"/>
+${part(1,`<path d="M120 310V190h360v120z" fill="#f6f1e4"/><path d="M136 300v-50h70v50z" fill="#cf9f62"/><path d="M136 267h70M136 283h70M160 250v17M184 267v16M160 283v17" stroke="#8f6636" stroke-width="3"/>`)}
+<path d="M390 310v-90h50v90z" fill="#6b3f22"/>
+${part(0,`<path d="M84 200L150 60h300l66 140z" fill="#c79f52"/><path d="M106 160h388M124 124h352M140 90h320" stroke="#8f6d30" stroke-width="6" stroke-dasharray="16 5"/>`)}
+${part(2,`<path d="M236 222h38v36h-38zM318 222h38v36h-38z" fill="#33404a"/><path d="M255 222v36M337 222v36M236 240h38M318 240h38" stroke="#fff" stroke-width="3"/>`)}
+${part(3,`<path d="M376 310h124v18H376z" fill="#a8a29a"/><path d="M406 310v18M440 310v18M470 310v18" stroke="#77726b" stroke-width="3"/>`)}
+${part(5,`<path d="M222 322h140v16H222z" fill="#6b4a2a"/>${[232,252,272,292,312,332,350].map((x,i)=>`<path d="M${x} 324v-22" stroke="#3d6e2f" stroke-width="4"/><circle cx="${x}" cy="300" r="7" fill="${['#8a5bb0','#fff','#f4bf3a'][i%3]}"/>`).join('')}`)}
+${part(4,`<path d="M40 352v-54h76v54z" fill="#8f867a"/><path d="M30 300l48-40 48 40z" fill="#6b3f22"/><path d="M78 300v22" stroke="#33211c" stroke-width="3"/><path d="M66 320h24l-4 20H70z" fill="#b98a4c"/>`)}</svg>`;
+$('cbtn').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-pressed="false">${c[0]}</button>`).join('');
+$('chalupa').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=b.dataset.c;$('ctext').innerHTML=`<b>${C[i][0]}.</b> ${C[i][1]}`;$('chalupa').querySelectorAll('.part').forEach(x=>x.classList.toggle('on',x.dataset.c===i));$('cbtn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===i))};
+/* úhor */
+let fy=0;const field=()=>{const w=fy%3;$('ftext').textContent=`${fy+1}. rok: ${['Levá','Prostřední','Pravá'][w]} třetina leží ladem, zbylé dvě se obdělávají. Půda si tak odpočine.`;
+ $('fsvg').innerHTML=`<svg viewBox="0 0 600 260" role="img" aria-label="Tři díly pole, jeden leží ladem"><rect width="600" height="260" fill="#a9dbe6"/><path d="M0 90q300-60 600 0v170H0z" fill="#79994a"/>${[0,1,2].map(i=>{const x=14+i*194;return i===w?`<path d="M${x} 100h184v144H${x}z" fill="#8b6b45"/>${[0,1,2,3,4,5].map(j=>`<path d="M${x+18+j*29} ${150+j%2*50}q-6-14-10-16m10 16q4-14 10-16" stroke="#6f8f42" stroke-width="4" fill="none"/>`).join('')}<text x="${x+92}" y="130" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">leží ladem</text>`:`<path d="M${x} 100h184v144H${x}z" fill="#e2ae3a"/>${Array.from({length:24},(_,j)=>{const a=x+14+(j%8)*22,b=160+(j/8|0)*36;return `<path d="M${a} ${b+16}v-26" stroke="#a8741d" stroke-width="3"/><ellipse cx="${a}" cy="${b-14}" rx="5" ry="10" fill="#c98d22"/>`}).join('')}<text x="${x+92}" y="130" text-anchor="middle" font-size="22" font-weight="800" fill="#4a2d08">obilí</text>`}).join('')}</svg>`};
+$('year').onclick=()=>{fy++;field()};
+/* kdo to zavedl */
+let rl=[],ri=0,rok=0;const rnew=()=>{rl=shuf(REF);ri=rok=0;$('ritem').textContent=rl[0][0]};
+document.querySelector('.who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ri>=rl.length){rnew();$('rfb').textContent='Nové kolo.';return}const c=rl[ri],g=+b.dataset.w===c[1];if(g)rok++;$('rfb').textContent=`${g?'Správně.':'Ne tak docela.'} ${c[0]}: ${c[1]?'Josef II.':'Marie Terezie.'} (${ri+1} z ${rl.length})`;ri++;$('ritem').textContent=ri<rl.length?rl[ri][0]:`Hotovo: ${rok} z ${rl.length}. Klepni na jméno a hraj znovu.`};
+/* seřaď */
+let om=0,op=0,oe=0,oc=[];const onew=()=>{op=oe=0;oc=shuf(RAD[om][1]);$('ofb').textContent=om?'Klepni nejdřív na nejbohatší.':'Klepni nejdřív na nejstarší událost.';odraw()};
+const odraw=()=>{$('omode').innerHTML=RAD.map((r,i)=>`<button data-m="${i}" aria-pressed="${i===om}">${r[0]}</button>`).join('');$('ochips').innerHTML=oc.map(c=>`<button data-v="${c}">${c}</button>`).join('')||'<button data-x class="go">Hrát znovu</button>';$('ochain').innerHTML=RAD[om][1].slice(0,op).map((c,i)=>`<li><b>${c}</b>, ${RAD[om][2][i]}</li>`).join('')};
+$('omode').onclick=e=>{const b=e.target.closest('button');if(b){om=+b.dataset.m;onew()}};
+$('ochips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)return onew();const v=b.dataset.v;if(v===RAD[om][1][op]){op++;oc=oc.filter(x=>x!==v);$('ofb').textContent=oc.length?'Správně. Co následuje?':oe?`Hotovo! ${pl(oe,'Byla','Byly','Bylo')} v tom ${oe} ${pl(oe,'chyba','chyby','chyb')}.`:'Hotovo bez jediné chyby!'}else{oe++;$('ofb').textContent=`${v} ještě ne, něco patří před to.`}odraw()};
+/* vysvětli */
+const opened=()=>{const was=new Set([...$('open').querySelectorAll('details[open]')].map(d=>d.dataset.i));$('open').innerHTML=O.map((o,i)=>{const k=!!st.o[i]?.[0];return `<details data-i="${i}"${was.has(''+i)?' open':''}><summary>${k?'✓ ':''}${o[2]} <small>${tn[o[0]]}, s. ${o[1]}</small></summary><p>${o[3]}</p><div class="row"><button data-o="${i}" aria-pressed="${k}">Umím vysvětlit</button></div></details>`}).join('')};
+$('open').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.o;st.o[i]=[st.o[i]?.[0]?0:1,Date.now()];save();opened();$('open').querySelector(`button[data-o="${i}"]`).focus({preventScroll:true})}};
+$('extra').innerHTML=X.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+plan();topics();begin();ktopics();deal();field();rnew();onew();opened();
+}
+</script></body></html>
